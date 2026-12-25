@@ -37,6 +37,8 @@ OFFTOPIC — 그 외 전부:
 
 ALLOW, PATENT, OFFTOPIC 중 하나만 출력하라.`;
 
+export let lastGateDebug = "";
+
 export async function classify(question: string): Promise<Verdict> {
   try {
     const { text } = await generateText({
@@ -46,11 +48,14 @@ export async function classify(question: string): Promise<Verdict> {
       maxOutputTokens: 8,
       temperature: 0,
     });
+    lastGateDebug = `raw=${JSON.stringify(text)}`;
     const verdict = text.trim().toUpperCase();
     if (verdict.startsWith("ALLOW")) return "allow";
     if (verdict.startsWith("PATENT")) return "deny_patent";
     return "deny_offtopic";
-  } catch {
+  } catch (error) {
+    lastGateDebug = `error=${error instanceof Error ? error.message : String(error)}`;
+    console.error("[chat gate]", error);
     // 분류하지 못하면 막는 쪽으로 넘어간다.
     return "deny_offtopic";
   }
