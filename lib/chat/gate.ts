@@ -2,7 +2,7 @@ import "server-only";
 import { generateText } from "ai";
 import { CHAT_MODEL } from "@/lib/chat/model";
 
-export type Verdict = "allow" | "deny_offtopic" | "deny_patent";
+export type Verdict = "allow" | "deny_offtopic" | "deny_patent" | "error";
 
 /**
  * 관문. 질문 하나만 떼어내 분류한다.
@@ -56,12 +56,15 @@ export async function classify(question: string): Promise<Verdict> {
   } catch (error) {
     lastGateDebug = `error=${error instanceof Error ? error.message : String(error)}`;
     console.error("[chat gate]", error);
-    // 분류하지 못하면 막는 쪽으로 넘어간다.
-    return "deny_offtopic";
+    // 모델을 부르지 못한 것을 "주제 밖"으로 안내하면 손님을 속이는 셈이다.
+    // 질문에는 문제가 없었다는 사실이 드러나도록 따로 구분한다.
+    return "error";
   }
 }
 
 export const DENY_MESSAGE: Record<Exclude<Verdict, "allow">, string> = {
+  error:
+    "죄송합니다. 지금은 상담을 드릴 수 없습니다. 질문에는 문제가 없으니 잠시 후 다시 시도해 주세요.",
   deny_patent:
     "죄송합니다. 특허가 될지, 침해에 해당하는지 같은 판단은 변리사만 드릴 수 있어서 저는 답변드릴 수 없습니다.\n\n저는 이용권 가격, 결제, 환불, 도구 사용 방법을 안내해 드립니다. 궁금한 점이 있으면 물어봐 주세요.",
   deny_offtopic:
