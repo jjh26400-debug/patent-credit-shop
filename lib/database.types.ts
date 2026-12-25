@@ -69,6 +69,25 @@ export type SiteSettings = {
   updated_at: string;
 };
 
+export type ChatVerdict = "allow" | "deny_offtopic" | "deny_patent" | "rate_limited" | "error";
+
+export type ChatConversation = {
+  id: string;
+  user_id: string | null;
+  ip_hash: string;
+  created_at: string;
+  last_at: string;
+};
+
+export type ChatMessage = {
+  id: string;
+  conversation_id: string;
+  role: "user" | "assistant";
+  content: string;
+  verdict: ChatVerdict | null;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -106,6 +125,18 @@ export type Database = {
         Update: Partial<SiteSettings>;
         Relationships: [];
       };
+      chat_conversations: {
+        Row: ChatConversation;
+        Insert: Pick<ChatConversation, "ip_hash"> & Partial<ChatConversation>;
+        Update: Partial<ChatConversation>;
+        Relationships: [];
+      };
+      chat_messages: {
+        Row: ChatMessage;
+        Insert: Pick<ChatMessage, "conversation_id" | "role" | "content"> & Partial<ChatMessage>;
+        Update: Partial<ChatMessage>;
+        Relationships: [];
+      };
     };
     Views: Record<never, never>;
     Functions: {
@@ -123,6 +154,11 @@ export type Database = {
       refund_order: { Args: { p_order_id: string }; Returns: number };
       my_credit_balance: { Args: Record<PropertyKey, never>; Returns: number };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      chat_usage: {
+        Args: { p_ip_hash: string };
+        Returns: Array<{ per_minute: number; per_day: number; site_per_day: number }>;
+      };
+      purge_old_chats: { Args: Record<PropertyKey, never>; Returns: number };
     };
     Enums: { order_status: OrderStatus };
     CompositeTypes: Record<never, never>;

@@ -15,9 +15,14 @@ export default function PrivacyPage() {
       <section>
         <h2>1. 수집하는 항목</h2>
         <ul>
+          <li>이메일 가입 시: 이메일 주소</li>
           <li>카카오 로그인 시: 이름(닉네임), 이메일, 카카오 회원번호</li>
           <li>결제 시: 주문 정보, 결제 수단 정보(카드번호는 회사가 보관하지 않음)</li>
           <li>자동 수집: 접속 기록, 쿠키</li>
+          <li>
+            AI 상담 이용 시: 입력하신 질문과 답변 내용. 접속 IP는 원본을 저장하지 않고,
+            과도한 이용을 막기 위한 암호화 값(해시)으로만 보관합니다.
+          </li>
         </ul>
       </section>
 
@@ -27,6 +32,7 @@ export default function PrivacyPage() {
           <li>회원 확인과 로그인</li>
           <li>이용권 판매, 지급, 차감, 환불</li>
           <li>고객 문의 응대와 서비스 개선</li>
+          <li>AI 상담 제공과 상담 품질 개선, 자동화된 이용 제한</li>
         </ul>
       </section>
 
@@ -37,6 +43,9 @@ export default function PrivacyPage() {
           기록(계약·청약철회 5년, 대금 결제 5년, 소비자 불만 처리 3년)은 해당 기간
           동안 보관합니다.
         </p>
+        <p>
+          AI 상담 내용은 수집일로부터 <strong>90일</strong>이 지나면 자동으로 삭제합니다.
+        </p>
       </section>
 
       <section>
@@ -45,6 +54,7 @@ export default function PrivacyPage() {
           <li>결제: 토스페이먼츠 (결제 처리와 결제 분쟁 대응)</li>
           <li>인프라: Supabase, Vercel (데이터 보관과 서비스 운영)</li>
           <li>로그인: 카카오 (간편 로그인)</li>
+          <li>AI 상담: Vercel AI Gateway 및 이를 통해 연결되는 AI 모델 제공사 (상담 답변 생성)</li>
         </ul>
         <p>TODO: 국외 이전이 있는 경우 이전 국가·시점·방법을 함께 적어야 합니다.</p>
       </section>

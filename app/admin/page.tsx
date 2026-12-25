@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AdminProducts } from "@/components/admin/admin-products";
 import { AdminOrders } from "@/components/admin/admin-orders";
 import { AdminSettings } from "@/components/admin/admin-settings";
+import { AdminChats } from "@/components/admin/admin-chats";
 import { SectionTitle } from "@/components/section";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 
@@ -36,6 +37,17 @@ async function AdminBody() {
         <SectionTitle>주문</SectionTitle>
         <div className="mt-5">
           <AdminOrders />
+        </div>
+      </section>
+
+      <section>
+        <SectionTitle>상담 내역</SectionTitle>
+        <p className="mt-1 text-sm text-ink-mute">
+          챗봇이 받은 질문입니다. 자주 나오는 질문은 FAQ에 넣고, 거절된 질문 중
+          답해야 할 것이 있으면 알려 주세요. 90일이 지나면 자동으로 지워집니다.
+        </p>
+        <div className="mt-5">
+          <AdminChats />
         </div>
       </section>
 
