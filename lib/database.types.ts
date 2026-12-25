@@ -80,10 +80,11 @@ export type Database = {
       };
       orders: {
         Row: Order;
-        Insert: Omit<Order, "id" | "created_at" | "status"> & {
-          id?: string;
-          status?: OrderStatus;
-        };
+        Insert: Pick<
+          Order,
+          "order_no" | "user_id" | "product_id" | "product_name" | "credits" | "amount"
+        > &
+          Partial<Omit<Order, "order_no" | "user_id" | "product_id" | "product_name" | "credits" | "amount">>;
         Update: Partial<Order>;
         Relationships: [];
       };
