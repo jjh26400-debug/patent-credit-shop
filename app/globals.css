@@ -25,6 +25,7 @@
   --warn: #9a6516;
   --warn-soft: #fdf3d8;
   --danger: #d9364a;
+  --danger-soft: #fdeaec;
 }
 
 @theme inline {
@@ -45,6 +46,7 @@
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;

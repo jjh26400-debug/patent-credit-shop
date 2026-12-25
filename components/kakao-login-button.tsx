@@ -5,11 +5,11 @@ import { getSupabaseBrowser } from "@/lib/supabase/client";
 
 export function KakaoLoginButton({ next }: { next?: string }) {
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
   async function signIn() {
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     const supabase = getSupabaseBrowser();
     const target = next && next.startsWith("/") ? next : "/";
     const { error } = await supabase.auth.signInWithOAuth({
@@ -19,7 +19,14 @@ export function KakaoLoginButton({ next }: { next?: string }) {
       },
     });
     if (error) {
-      setFailed(true);
+      const notConfigured =
+        error.message.toLowerCase().includes("provider is not enabled") ||
+        error.message.toLowerCase().includes("unsupported provider");
+      setFailed(
+        notConfigured
+          ? "카카오 로그인은 아직 준비 중입니다. 위의 이메일로 가입해 주세요."
+          : "로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      );
       setBusy(false);
     }
   }
@@ -38,8 +45,8 @@ export function KakaoLoginButton({ next }: { next?: string }) {
         {busy ? "카카오로 이동 중…" : "카카오로 3초 만에 시작하기"}
       </button>
       {failed ? (
-        <p className="mt-3 text-sm text-danger">
-          로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.
+        <p role="alert" className="mt-3 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+          {failed}
         </p>
       ) : null}
     </>
