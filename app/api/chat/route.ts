@@ -1,7 +1,7 @@
 import { streamText } from "ai";
 import { getCurrentUser } from "@/lib/auth";
 import { CHAT_MODEL, gatewayConfigured } from "@/lib/chat/model";
-import { classify, DENY_MESSAGE, lastGateDebug } from "@/lib/chat/gate";
+import { classify, DENY_MESSAGE } from "@/lib/chat/gate";
 import { buildKnowledge, contactLine } from "@/lib/chat/knowledge";
 import { checkRateLimit, clientIp, hashIp } from "@/lib/chat/rate-limit";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
@@ -79,13 +79,12 @@ async function save(
   }
 }
 
-function plain(text: string, conversationId: string | null, debug?: string) {
+function plain(text: string, conversationId: string | null) {
   return new Response(text, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
       "x-conversation-id": conversationId ?? "",
       "x-chat-answered": "no",
-      ...(process.env.CHAT_DEBUG === "1" && debug ? { "x-gate-debug": debug.slice(0, 300) } : {}),
     },
   });
 }
@@ -124,7 +123,7 @@ export async function POST(request: Request) {
   if (verdict !== "allow") {
     const message = DENY_MESSAGE[verdict];
     const id = await save(ipHash, userId, conversationId, question, verdict, message);
-    return plain(message, id, lastGateDebug);
+    return plain(message, id);
   }
 
   const history: Turn[] = Array.isArray(body.history)

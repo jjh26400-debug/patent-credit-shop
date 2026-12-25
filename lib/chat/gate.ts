@@ -37,8 +37,6 @@ OFFTOPIC — 그 외 전부:
 
 ALLOW, PATENT, OFFTOPIC 중 하나만 출력하라.`;
 
-export let lastGateDebug = "";
-
 export async function classify(question: string): Promise<Verdict> {
   try {
     const { text } = await generateText({
@@ -48,13 +46,11 @@ export async function classify(question: string): Promise<Verdict> {
       maxOutputTokens: 8,
       temperature: 0,
     });
-    lastGateDebug = `raw=${JSON.stringify(text)}`;
     const verdict = text.trim().toUpperCase();
     if (verdict.startsWith("ALLOW")) return "allow";
     if (verdict.startsWith("PATENT")) return "deny_patent";
     return "deny_offtopic";
   } catch (error) {
-    lastGateDebug = `error=${error instanceof Error ? error.message : String(error)}`;
     console.error("[chat gate]", error);
     // 모델을 부르지 못한 것을 "주제 밖"으로 안내하면 손님을 속이는 셈이다.
     // 질문에는 문제가 없었다는 사실이 드러나도록 따로 구분한다.
