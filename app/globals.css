@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens matched to the existing patent tool (psc.kiam.kr):
+ * pale blue/lavender canvas, white rounded cards, blue→violet accent,
+ * green "done" and amber "why?" badges. Light mode only.
+ */
+:root {
+  --canvas: #f3f6fd;
+  --canvas-tint: #eef0fc;
+  --surface: #ffffff;
+  --line: #e3e8f2;
+  --ink: #141a2e;
+  --ink-soft: #4b5470;
+  --ink-mute: #6f7893;
+
+  --brand: #3d5af1;
+  --brand-strong: #2f45c8;
+  --brand-soft: #e8ecff;
+  --violet: #6b4ef0;
+  --violet-soft: #efeaff;
+
+  --ok: #13865a;
+  --ok-soft: #e4f6ee;
+  --warn: #9a6516;
+  --warn-soft: #fdf3d8;
+  --danger: #d9364a;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-tint: var(--canvas-tint);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* 한국어 어절 단위 줄바꿈 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Headline helper: keep a meaning block on one line where possible */
+.kr-block {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
