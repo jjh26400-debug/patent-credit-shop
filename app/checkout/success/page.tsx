@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/section";
 import { won } from "@/lib/format";
-import { TOOL_URL } from "@/lib/site";
+
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { confirmPayment } from "@/lib/toss";
 
@@ -140,7 +140,7 @@ async function SuccessBody({ searchParams }: Props) {
       </dl>
 
       <a
-        href={TOOL_URL}
+        href="/go/tool"
         className="mt-6 flex items-center justify-center rounded-xl bg-brand px-5 py-3.5 font-semibold text-white hover:bg-brand-strong"
       >
         서류 작성 시작하기

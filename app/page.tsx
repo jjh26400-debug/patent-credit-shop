@@ -4,8 +4,6 @@ import { Card, Faq, SectionTitle } from "@/components/section";
 import { ProductCard } from "@/components/product-card";
 import { AUDIENCES, PRODUCT_FAQ, STEPS } from "@/lib/content";
 import { listProducts } from "@/lib/products";
-import { TOOL_URL } from "@/lib/site";
-
 async function PackageRow() {
   const products = await listProducts();
   return (
@@ -16,7 +14,6 @@ async function PackageRow() {
     </div>
   );
 }
-
 export default function Home() {
   return (
     <>
@@ -34,7 +31,6 @@ export default function Home() {
           <span className="kr-block">특허청 양식에 맞는 출원 서류를</span>{" "}
           <span className="kr-block">단계별로 완성해 드립니다.</span>
         </p>
-
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/products"
@@ -43,18 +39,16 @@ export default function Home() {
             이용권 보러 가기
           </Link>
           <a
-            href={TOOL_URL}
+            href="/go/tool"
             className="w-full rounded-full border border-line bg-surface px-7 py-3.5 font-semibold text-ink-soft hover:border-brand hover:text-brand sm:w-auto"
           >
             도구 먼저 둘러보기
           </a>
         </div>
-
         <p className="mt-5 text-sm text-ink-mute">
           이용권 1건 = 특허 서류 1건 · 미사용 이용권 7일 내 환불
         </p>
       </section>
-
       {/* 이용 방법 */}
       <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-12">
         <SectionTitle>이렇게 사용합니다</SectionTitle>
@@ -70,7 +64,6 @@ export default function Home() {
           ))}
         </ol>
       </section>
-
       {/* 고객 유형 */}
       <section className="mx-auto max-w-6xl px-5 py-12">
         <SectionTitle>이런 분들이 쓰고 있습니다</SectionTitle>
@@ -83,7 +76,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
       {/* 이용권 */}
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
@@ -107,7 +99,6 @@ export default function Home() {
           <PackageRow />
         </Suspense>
       </section>
-
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-12">
         <SectionTitle>자주 묻는 질문</SectionTitle>
@@ -115,7 +106,6 @@ export default function Home() {
           <Faq items={[...PRODUCT_FAQ]} />
         </Card>
       </section>
-
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="rounded-3xl bg-brand px-6 py-14 text-center text-white">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getCurrentUser, getMyCredits } from "@/lib/auth";
-import { TOOL_URL } from "@/lib/site";
 
 /** 헤더 우측: 로그인 상태면 남은 이용권 알약, 아니면 로그인 버튼. */
 export async function AccountArea() {
@@ -10,7 +9,7 @@ export async function AccountArea() {
     return (
       <>
         <a
-          href={TOOL_URL}
+          href="/go/tool"
           className="hidden rounded-full border border-line px-4 py-2 text-sm font-medium text-ink-soft hover:border-brand hover:text-brand sm:inline-flex"
         >
           도구 사용하기
@@ -41,7 +40,7 @@ export async function AccountArea() {
         <span className="font-semibold text-brand-strong">이용권 {credits}건</span>
       </div>
       <a
-        href={TOOL_URL}
+        href="/go/tool"
         className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-strong"
       >
         도구 사용하기
