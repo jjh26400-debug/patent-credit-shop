@@ -22,6 +22,10 @@ export function CheckoutButton({ slug, amount, defaultEmail, customerName }: Pro
   async function pay() {
     setError(null);
 
+    if (PREPARING) {
+      setError("아직 판매를 시작하지 않았습니다. 준비가 끝나면 바로 구매하실 수 있습니다.");
+      return;
+    }
     if (!clientKey) {
       setError("결제 설정이 아직 완료되지 않았습니다. 잠시 후 다시 시도해 주세요.");
       return;
@@ -59,19 +63,13 @@ export function CheckoutButton({ slug, amount, defaultEmail, customerName }: Pro
     }
   }
 
-  if (PREPARING) {
-    return (
-      <div className="rounded-xl border border-line bg-canvas px-5 py-6 text-center">
-        <p className="font-semibold text-ink">아직 판매를 시작하지 않았습니다</p>
-        <p className="kr-block mt-2 text-sm text-ink-soft">
-          준비가 끝나면 이 자리에서 바로 구매하실 수 있습니다.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div>
+      {PREPARING ? (
+        <p className="kr-block mb-5 rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
+          준비 중이라 실제 결제는 되지 않습니다. 화면은 그대로 둘러보실 수 있습니다.
+        </p>
+      ) : null}
       <label className="block text-sm font-medium text-ink-soft" htmlFor="buyer-email">
         이메일 (영수증을 받을 주소)
       </label>
