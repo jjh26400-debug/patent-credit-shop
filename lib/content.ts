@@ -58,20 +58,11 @@ export const PRODUCT_FAQ = [
   },
 ] as const;
 
-export const REVIEWS = [
-  {
-    name: "김○○",
-    role: "개인 발명가",
-    body: "어디서부터 써야 할지 몰랐는데 질문에 답하다 보니 명세서가 나왔습니다.",
-  },
-  {
-    name: "이○○",
-    role: "스타트업 대표",
-    body: "아이디어 3건을 하루 만에 정리했습니다. 비용이 크게 줄었어요.",
-  },
-  {
-    name: "박○○",
-    role: "연구원",
-    body: "선행기술 대조 결과를 먼저 보여 줘서 보완할 점을 알 수 있었습니다.",
-  },
-] as const;
+// 실제 구매자에게 받은 후기만 넣으세요. 지어낸 후기를 올리면
+// 표시·광고의 공정화에 관한 법률 위반이 됩니다.
+// 비어 있으면 상세 페이지에서 후기 섹션 자체가 나오지 않습니다.
+export const REVIEWS: ReadonlyArray<{
+  name: string;
+  role: string;
+  body: string;
+}> = [];

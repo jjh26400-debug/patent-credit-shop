@@ -150,7 +150,8 @@ async function ProductDetail({ params }: Params) {
         </ol>
       </section>
 
-      {/* 후기 (TODO: 실제 후기로 교체) */}
+      {/* 후기는 실제로 받은 것이 있을 때만 보여 준다. */}
+      {REVIEWS.length > 0 ? (
       <section className="mt-12">
         <SectionTitle>이용 후기</SectionTitle>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -165,6 +166,7 @@ async function ProductDetail({ params }: Params) {
           ))}
         </div>
       </section>
+      ) : null}
 
       {/* FAQ */}
       <section className="mt-12">
