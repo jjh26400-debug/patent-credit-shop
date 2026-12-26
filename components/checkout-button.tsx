@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { loadTossPayments } from "@tosspayments/payment-sdk";
+import { PREPARING } from "@/lib/site";
 
 type Props = {
   slug: string;
@@ -56,6 +57,17 @@ export function CheckoutButton({ slug, amount, defaultEmail, customerName }: Pro
       setError(message);
       setBusy(false);
     }
+  }
+
+  if (PREPARING) {
+    return (
+      <div className="rounded-xl border border-line bg-canvas px-5 py-6 text-center">
+        <p className="font-semibold text-ink">아직 판매를 시작하지 않았습니다</p>
+        <p className="kr-block mt-2 text-sm text-ink-soft">
+          준비가 끝나면 이 자리에서 바로 구매하실 수 있습니다.
+        </p>
+      </div>
+    );
   }
 
   return (

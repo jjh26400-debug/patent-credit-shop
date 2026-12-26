@@ -11,3 +11,12 @@ export const NAV_ITEMS = [
   { href: "/#how", label: "이용 방법" },
   { href: "/#faq", label: "자주 묻는 질문" },
 ] as const;
+
+/**
+ * 아직 영업을 시작하지 않았으면 true.
+ *
+ * true 인 동안에는 사이트 맨 위에 "준비 중" 띠가 뜨고, 결제 버튼이
+ * 눌리지 않습니다. 사업자등록과 토스 결제 연동이 끝나면 false 로
+ * 바꾸세요. 그 한 줄이면 영업이 시작됩니다.
+ */
+export const PREPARING = true;
