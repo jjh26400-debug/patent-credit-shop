@@ -1,12 +1,16 @@
 # 남은 설정
 
 사이트: https://patent-credit-shop.vercel.app
+결과물이 어디에 있는지는 [where-everything-lives.md](where-everything-lives.md) 를 보세요.
 
 ## 끝난 것
 
 - Supabase 비밀 키를 Vercel에 등록 (결제 서버 로직이 동작합니다)
 - 도구 연동용 비밀키 2개 생성·등록 (`TOOL_API_SECRET`, `TOOL_TOKEN_SIGNING_SECRET`)
 - **이메일+비밀번호 로그인** 추가 — 카카오 없이도 가입·결제가 됩니다
+- **사장님 계정 가입 완료, 관리자 권한 부여** — `/admin` 에서 가격·주문·환불·
+  사업자 정보·상담 내역을 보실 수 있습니다
+- **AI 상담 챗봇** 추가 (카드 등록만 하면 켜집니다, 아래 3번)
 
 ---
 
