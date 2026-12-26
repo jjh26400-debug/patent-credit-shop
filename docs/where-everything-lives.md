@@ -41,14 +41,30 @@
 
 ## 내 컴퓨터로 받고 싶을 때
 
+**가장 쉬운 방법 — ZIP 내려받기**
+
+GitHub 페이지에서 초록색 **Code** 버튼 → **Download ZIP**.
+또는 아래 주소를 브라우저에 그대로 붙여넣으세요.
+
+```
+https://github.com/jjh26400-debug/patent-credit-shop/archive/refs/heads/claude/loving-ptolemy-pl6ukj.zip
+```
+
+약 150KB, 파일 74개입니다. 저장소를 비공개로 바꾼 뒤에도 **GitHub에
+로그인한 상태면** 똑같이 받아집니다.
+
+**개발용 — git 으로 받기**
+
 ```bash
 git clone https://github.com/jjh26400-debug/patent-credit-shop.git
 ```
 
-받은 다음 실행하려면 Node.js가 필요하고, 비밀키를 담은 `.env.local` 파일을
-직접 만들어야 합니다. `README.md`에 어떤 값이 필요한지 적혀 있습니다.
+어느 쪽이든 **받은 것만으로는 사이트가 돌아가지 않습니다.** 비밀키를 담은
+`.env.local` 이 일부러 빠져 있기 때문입니다. 보관용·열람용으로는 충분합니다.
+실제로 돌리시려면 `README.md` 에 필요한 값이 적혀 있습니다.
 
-> 받지 않아도 사이트는 잘 돌아갑니다. 코드를 직접 고치실 게 아니라면 받을 필요 없습니다.
+> 받지 않아도 사이트는 잘 돌아갑니다. GitHub에 전부 남아 있어서, 받는 건
+> 어디까지나 사장님 손에 사본을 하나 두는 것입니다.
 
 ---
 
