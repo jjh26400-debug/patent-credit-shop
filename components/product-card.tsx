@@ -37,6 +37,9 @@ export function ProductCard({ product }: { product: Product }) {
         href={`/products/${product.slug}`}
         className="mt-6 inline-flex items-center justify-center rounded-xl bg-brand-soft px-4 py-3 font-semibold text-brand-strong transition-colors hover:bg-brand hover:text-white"
       >
+        {/* 카드가 여럿일 때 "자세히 보기"만으로는 어느 상품인지 알 수 없어
+            상품명을 화면에서만 숨겨 함께 읽히게 한다. */}
+        <span className="sr-only">{product.name} </span>
         자세히 보기
       </Link>
     </article>

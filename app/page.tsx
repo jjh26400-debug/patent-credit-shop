@@ -113,7 +113,7 @@ export default function Home() {
             <span className="kr-block">오늘 떠오른 아이디어,</span>{" "}
             <span className="kr-block">서류로 남겨 두세요</span>
           </h2>
-          <p className="mt-4 text-white/85">
+          <p className="mt-4 text-white/95">
             먼저 출원한 사람이 권리를 가집니다.
           </p>
           <Link
